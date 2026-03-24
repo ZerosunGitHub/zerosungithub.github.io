@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  
+  
+  <title>Hexo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="var NexT &#x3D; window.NexT || {};   var CONFIG &#x3D; {     root: &#39;&#x2F;&#39;,">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hexo">
+<meta property="og:url" content="http://example.com/1970/01/01/2019/08/21/openstack-deploying-by-Kolla-Ansible/index/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="var NexT &#x3D; window.NexT || {};   var CONFIG &#x3D; {     root: &#39;&#x2F;&#39;,">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s3.amazonaws.com/github/ribbons/forkme_left_white_ffffff.png">
+<meta property="og:image" content="http://example.com/img/20190822172739.png">
+<meta property="og:image" content="http://example.com/images/wechatqcode.png">
+<meta property="og:image" content="http://example.com/images/rwdwechatpay.jpg">
+<meta property="og:image" content="http://example.com/images/rwdalipay.jpg">
+<meta property="og:image" content="http://example.com/images/rwdbitcoin.jpg">
+<meta property="og:image" content="http://example.com/images/avatar.gif">
+<meta property="article:published_time" content="1970-01-01T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-03-24T16:14:59.989Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://s3.amazonaws.com/github/ribbons/forkme_left_white_ffffff.png">
+  
+    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+  
+  
+    <link rel="shortcut icon" href="/favicon.png">
+  
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+    
+<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+
+  
+  
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.2.0/css/fork-awesome.min.css">
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+  <div id="container">
+    <div id="wrap">
+      <header id="header">
+  <div id="banner"></div>
+  <div id="header-outer" class="outer">
+    <div id="header-title" class="inner">
+      <h1 id="logo-wrap">
+        <a href="/" id="logo">Hexo</a>
+      </h1>
+      
+    </div>
+    <div id="header-inner" class="inner">
+      <nav id="main-nav">
+        <a id="main-nav-toggle" class="nav-icon"><span class="fa fa-bars"></span></a>
+        
+          <a class="main-nav-link" href="/">Home</a>
+        
+          <a class="main-nav-link" href="/archives">Archives</a>
+        
+      </nav>
+      <nav id="sub-nav">
+        
+        
+          <a class="nav-icon" href="/atom.xml" title="RSS Feed"><span class="fa fa-rss"></span></a>
+        
+        <a class="nav-icon nav-search-btn" title="Search"><span class="fa fa-search"></span></a>
+      </nav>
+      <div id="search-form-wrap">
+        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <div class="outer">
+        <section id="main"><article id="post-2019/08/21/openstack-deploying-by-Kolla-Ansible/index" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/1970/01/01/2019/08/21/openstack-deploying-by-Kolla-Ansible/index/" class="article-date">
+  <time class="dt-published" datetime="1970-01-01T00:00:00.000Z" itemprop="datePublished">1970-01-01</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+<html class="theme-next mist use-motion" lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2"/>
+<meta name="theme-color" content="#222">
+
+
+
+  
+  
+  <link rel="stylesheet" href="/lib/needsharebutton/needsharebutton.css">
+
+
+
+
+  
+  
+    
+    
+  <script src="/lib/pace/pace.min.js?v=1.0.2"></script>
+  <link href="/lib/pace/pace-theme-flash.min.css?v=1.0.2" rel="stylesheet">
+
+
+
+
+
+
+
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-siteapp" />
+
+
+
+  <meta name="google-site-verification" content="SS-aLvwhoJVDgx--OYNTkN2r0eHa3a2gMddNdAaKEBQ" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
+
+<link href="/css/main.css?v=6.4.0" rel="stylesheet" type="text/css" />
+
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon.png?v=6.4.0">
+
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png?v=6.4.0">
+
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png?v=6.4.0">
+
+
+  <link rel="mask-icon" href="/images/favicon.png?v=6.4.0" color="#222">
+
+
+
+
+
+
+
+
+
+<script type="text/javascript" id="hexo.configurations">
+  var NexT = window.NexT || {};
+  var CONFIG = {
+    root: '/',
+    scheme: 'Mist',
+    version: '6.4.0',
+    sidebar: {"position":"left","display":"post","offset":12,"b2t":true,"scrollpercent":true,"onmobile":true},
+    fancybox: false,
+    fastclick: false,
+    lazyload: false,
+    tabs: true,
+    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
+    algolia: {
+      applicationID: '',
+      apiKey: '',
+      indexName: '',
+      hits: {"per_page":10},
+      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
+    }
+  };
+</script>
+
+
+  
+
+
+
+
+  <meta name="description" content="持续更新。。。">
+<meta name="keywords" content="Ansible,OpenStack,tools,Kolla">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kolla-Ansible 部署OpenStack">
+<meta property="og:url" content="https://zerosun.top/2019/08/21/openstack-deploying-by-Kolla-Ansible/index.html">
+<meta property="og:site_name" content="北岸冷若冰霜">
+<meta property="og:description" content="持续更新。。。">
+<meta property="og:locale" content="zh-CN">
+<meta property="og:image" content="https://zerosun.top/img/20190822172739.png">
+<meta property="og:updated_time" content="2019-08-23T00:35:58.969Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kolla-Ansible 部署OpenStack">
+<meta name="twitter:description" content="持续更新。。。">
+<meta name="twitter:image" content="https://zerosun.top/img/20190822172739.png">
+
+
+
+  <link rel="alternate" href="/atom.xml" title="北岸冷若冰霜" type="application/atom+xml" />
+
+
+
+
+  <link rel="canonical" href="https://zerosun.top/2019/08/21/openstack-deploying-by-Kolla-Ansible/"/>
+
+
+
+<script type="text/javascript" id="page.configurations">
+  CONFIG.page = {
+    sidebar: "",
+  };
+</script>
+
+  <title>Kolla-Ansible 部署OpenStack | 北岸冷若冰霜</title>
+  
+
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-125030623-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-125030623-1');
+</script>
+
+
+
+
+
+
+  <noscript>
+  <style type="text/css">
+    .use-motion .motion-element,
+    .use-motion .brand,
+    .use-motion .menu-item,
+    .sidebar-inner,
+    .use-motion .post-block,
+    .use-motion .pagination,
+    .use-motion .comments,
+    .use-motion .post-header,
+    .use-motion .post-body,
+    .use-motion .collection-title { opacity: initial; }
+
+    .use-motion .logo,
+    .use-motion .site-title,
+    .use-motion .site-subtitle {
+      opacity: initial;
+      top: initial;
+    }
+
+    .use-motion {
+      .logo-line-before i { left: initial; }
+      .logo-line-after i { right: initial; }
+    }
+  </style>
+</noscript>
+
+
+<!-- 小屏幕不显示fork me on github   -->
+  <style>
+  .forkme{
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .forkme{
+      display: inline;
+    }
+  }
+  </style>
+<!-- 小屏幕不显示fork me on github -->
+
+
+</head>
+
+<!-- 设置首页或者（文章页没有动态效果时候）页动态背景 -->
+<!-- <script type="text/javascript" color="120,165,241" count="10" src="canvas-nest.min.js"> </script> -->
+<!-- 设置动态背景 -->
+
+
+<body itemscope itemtype="http://schema.org/WebPage" lang="zh-CN">
+
+  
+  
+    
+  
+
+  <div class="container sidebar-position-left page-post-detail">
+    <div class="headband"></div>
+<!-- 设置左上角fork me on github效果     -->
+    <!-- <a target="_blank" rel="noopener" href="https://github.com/ZerosunGitHub">
+      <img style="position: absolute; top: 0; left: 0; border: 0;" 
+            src="https://s3.amazonaws.com/github/ribbons/forkme_left_white_ffffff.png"
+            alt="Fork me on GitHub">
+    </a> -->
+<!-- 设置左上角fork me on github效果     -->
+
+    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-wrapper">
+  <div class="site-meta ">
+    
+
+    <div class="custom-logo-site-title">
+      <a href="/" class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">北岸冷若冰霜</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+    
+      
+        <p class="site-subtitle">觉得自己过得不好，一定是太长时间没有读书了</p>
+      
+    
+  </div>
+
+  <div class="site-nav-toggle">
+    <button aria-label="切换导航栏">
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+      <span class="btn-bar"></span>
+    </button>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  
+    <ul id="menu" class="menu">
+      
+        
+        
+        
+          
+          <li class="menu-item menu-item-home">
+    <a href="/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-home"></i> <br />首页</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-about">
+    <a href="/about/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-user"></i> <br />关于</a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-archives">
+    <a href="/archives/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />归档<span class="badge">34</span></a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-categories">
+    <a href="/categories/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-th"></i> <br />分类<span class="badge">8</span></a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-tags">
+    <a href="/tags/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-tags"></i> <br />标签<span class="badge">32</span></a>
+  </li>
+        
+        
+        
+          
+          <li class="menu-item menu-item-link">
+    <a href="/link/" rel="section">
+      <i class="menu-item-icon fa fa-fw fa-link"></i> <br />链接</a>
+  </li>
+
+      
+      
+        <li class="menu-item menu-item-search">
+          
+            <a href="javascript:;" class="popup-trigger">
+          
+            
+              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />搜索</a>
+        </li>
+      
+    </ul>
+  
+
+  
+    
+
+  
+
+  
+    <div class="site-search">
+      
+  <div class="popup search-popup local-search-popup">
+  <div class="local-search-header clearfix">
+    <span class="search-icon">
+      <i class="fa fa-search"></i>
+    </span>
+    <span class="popup-btn-close">
+      <i class="fa fa-times-circle"></i>
+    </span>
+    <div class="local-search-input-wrapper">
+      <input autocomplete="off"
+             placeholder="搜索..." spellcheck="false"
+             type="text" id="local-search-input">
+    </div>
+  </div>
+  <div id="local-search-result"></div>
+</div>
+
+
+
+    </div>
+  
+</nav>
+
+
+
+  
+
+
+
+</div>
+    </header>
+
+    
+
+
+    <main id="main" class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+          
+          <div id="content" class="content">
+            
+
+  <div id="posts" class="posts-expand">
+    
+
+  
+
+  
+  
+  
+
+  
+    <div class="reading-progress-bar"></div>
+  
+
+  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
+  
+  
+  
+  <div class="post-block">
+    <link itemprop="mainEntityOfPage" href="https://zerosun.top/2019/08/21/openstack-deploying-by-Kolla-Ansible/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="name" content="北岸冷若冰霜">
+      <meta itemprop="description" content="和孤独签订体面的协议">
+      <meta itemprop="image" content="/images/avatar.gif">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="北岸冷若冰霜">
+    </span>
+
+    
+      <header class="post-header">
+
+        
+        
+          <h1 class="post-title" itemprop="name headline">Kolla-Ansible 部署OpenStack
+              
+            
+          </h1>
+        
+
+        <div class="post-meta">
+          <span class="post-time">
+
+            
+            
+            
+
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-calendar-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">发表于</span>
+              
+
+              
+                
+              
+
+              <time title="创建时间：2019-08-21 13:47:04" itemprop="dateCreated datePublished" datetime="2019-08-21T13:47:04+08:00">2019-08-21</time>
+            
+
+            
+              
+
+              
+                
+                <span class="post-meta-divider">|</span>
+                
+
+                <span class="post-meta-item-icon">
+                  <i class="fa fa-calendar-check-o"></i>
+                </span>
+                
+                  <span class="post-meta-item-text">更新于</span>
+                
+                <time title="修改时间：2019-08-23 08:35:58" itemprop="dateModified" datetime="2019-08-23T08:35:58+08:00">2019-08-23</time>
+              
+            
+          </span>
+
+          
+            <span class="post-category" >
+            
+              <span class="post-meta-divider">|</span>
+            
+              <span class="post-meta-item-icon">
+                <i class="fa fa-folder-o"></i>
+              </span>
+              
+                <span class="post-meta-item-text">分类于</span>
+              
+              
+                <span itemprop="about" itemscope itemtype="http://schema.org/Thing"><a href="/categories/openstack/" itemprop="url" rel="index"><span itemprop="name">openstack</span></a></span>
+
+                
+                
+              
+            </span>
+          
+
+          
+            
+          
+
+          
+          
+
+          
+            <span class="post-meta-divider">|</span>
+            <span class="post-meta-item-icon"
+            >
+            <i class="fa fa-eye"></i>
+             阅读次数： 
+            <span class="busuanzi-value" id="busuanzi_value_page_pv" ></span>
+            </span>
+          
+
+          
+
+          
+
+        </div>
+      </header>
+    
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody">
+
+      
+      
+
+      
+        <p>持续更新。。。<br><a id="more"></a><br>参考链接<br><a href="https://docs.openstack.org/stein/" target="_blank" rel="noopener">https://docs.openstack.org/stein/</a></p>
+<p>选择R版<br><a href="https://docs.openstack.org/rocky/index.html" target="_blank" rel="noopener">https://docs.openstack.org/rocky/index.html</a></p>
+<p><a href="https://docs.openstack.org/rocky/deploy/" target="_blank" rel="noopener">https://docs.openstack.org/rocky/deploy/</a></p>
+<p><a href="https://docs.openstack.org/project-deploy-guide/kolla-ansible/rocky/" target="_blank" rel="noopener">https://docs.openstack.org/project-deploy-guide/kolla-ansible/rocky/</a></p>
+<h1 id="快速开始"><a href="#快速开始" class="headerlink" title="快速开始"></a>快速开始</h1><p>参考链接<br><a href="https://docs.openstack.org/project-deploy-guide/kolla-ansible/rocky/quickstart.html" target="_blank" rel="noopener">https://docs.openstack.org/project-deploy-guide/kolla-ansible/rocky/quickstart.html</a></p>
+<h2 id="主机环境"><a href="#主机环境" class="headerlink" title="主机环境"></a>主机环境</h2><ul>
+<li>系统：VMware Workstation ，Ubuntu server 16.04.2 LTS 64位</li>
+<li>网口：2个，1个桥接，1个NAT</li>
+<li>内存：2G</li>
+<li>硬盘：64G</li>
+</ul>
+<p>另，所有操作过程是在root账户下直接进行的，目录亦是/root/</p>
+<h2 id="安装依赖项"><a href="#安装依赖项" class="headerlink" title="安装依赖项"></a>安装依赖项</h2><ol>
+<li><p>升级pip</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">apt-get update</span><br><span class="line">apt-get install python-pip</span><br><span class="line">pip install -U pip</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>安装依赖包</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">apt-get install python-dev libffi-dev gcc libssl-dev python-selinux python-setuptools git vim -y</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>安装Ansible</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">apt-get install ansible</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>(可选)使用pip安装或升级Ansible到最新版本：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -U ansible</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>（可选）将以下选项添加到ansible配置文件中 /etc/ansible/ansible.cfg：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[defaults]</span><br><span class="line">host_key_checking=False</span><br><span class="line">pipelining=True</span><br><span class="line">forks=100</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<h2 id="安装Kolla-ansible"><a href="#安装Kolla-ansible" class="headerlink" title="安装Kolla-ansible"></a>安装Kolla-ansible</h2><h3 id="安装Kolla-ansible-for-deployment-or-evaluation"><a href="#安装Kolla-ansible-for-deployment-or-evaluation" class="headerlink" title="安装Kolla-ansible for deployment or evaluation"></a>安装Kolla-ansible for deployment or evaluation</h3><ol>
+<li><p>使用安装kolla-ansible及其依赖项pip。</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install kolla-ansible</span><br></pre></td></tr></table></figure>
+<p>国内加速</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -i https://mirrors.aliyun.com/pypi/simple/ kolla-ansible</span><br></pre></td></tr></table></figure>
+<p>排错记录</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -U --ignore-installed PyYAML</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>复制globals.yml和passwords.yml到/etc/kolla目录。</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cp -r /usr/local/share/kolla-ansible/etc_examples/kolla /etc/</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>将文件复制all-in-one和multinode库文件到当前目录。<br>本次记录当前路径为/root/</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cp /usr/local/share/kolla-ansible/ansible/inventory/* .</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<h3 id="安装-Kolla-for-development"><a href="#安装-Kolla-for-development" class="headerlink" title="安装 Kolla for development"></a>安装 Kolla for development</h3><ol>
+<li><p>从GitHub克隆kolla 和 kolla-ansible 仓库</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">git clone https://github.com/openstack/kolla</span><br><span class="line">git clone https://github.com/openstack/kolla-ansible</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>安装kolla 和 kolla-ansible依赖</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pip install -r kolla/requirements.txt</span><br><span class="line">pip install -r kolla-ansible/requirements.txt</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>将配置文件复制到/etc/kolla目录下<br>kolla-ansible在etc/kolla目录下保存配置文件globals.yml 和 passwords.yml。</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">mkdir -p /etc/kolla</span><br><span class="line">cp -r kolla-ansible/etc/kolla/* /etc/kolla</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>复制库文件到当前目录<br>kolla-ansible在ansible/inventory目录下保存库文件all-in-one 和 multinode</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cp kolla-ansible/ansible/inventory/* .</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<h2 id="准备初始配置"><a href="#准备初始配置" class="headerlink" title="准备初始配置"></a>准备初始配置</h2><h3 id="库文件"><a href="#库文件" class="headerlink" title="库文件"></a>库文件</h3><p>下一步是准备我们的inventory库存文件。Inventory是一个ansible文件，我们在其中指定节点角色和访问凭据。<br>Kolla-Ansible配备all-in-one和multinode例子 inventory库文件，它们之间的区别在于：</p>
+<ul>
+<li>前者all-in-one已准备好在localhost上部署单节点OpenStack。</li>
+<li>multinode例子，如果您需要使用单独的主机或多个节点，请编辑multinode库文件，multinode例子如下：</li>
+</ul>
+<ol>
+<li>编辑multinode文件的第一部分，包含multinode使用环境的连接信息。</li>
+</ol>
+<p>配置对应节点的服务的主机名称。</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">[control]</span><br><span class="line">10.0.0.[10:12] ansible_user=ubuntu ansible_password=foobar ansible_become=true</span><br><span class="line"><span class="meta">#</span><span class="bash"> Ansible supports syntax like [10:12] - that means 10, 11 and 12.</span></span><br><span class="line"><span class="meta">#</span><span class="bash"> Become clause means <span class="string">"use sudo"</span>.</span></span><br><span class="line"></span><br><span class="line">[network:children]</span><br><span class="line">control</span><br><span class="line"><span class="meta">#</span><span class="bash"> when you specify group_name:children, it will use contents of group specified.</span></span><br><span class="line"></span><br><span class="line">[compute]</span><br><span class="line">10.0.0.[13:14] ansible_user=ubuntu ansible_password=foobar ansible_become=true</span><br><span class="line"></span><br><span class="line">[monitoring]</span><br><span class="line">10.0.0.10</span><br><span class="line"><span class="meta">#</span><span class="bash"> This group is <span class="keyword">for</span> monitoring node.</span></span><br><span class="line"><span class="meta">#</span><span class="bash"> Fill it with one of the controllers<span class="string">' IP address or some others.</span></span></span><br><span class="line"></span><br><span class="line">[storage:children]</span><br><span class="line">compute</span><br><span class="line"></span><br><span class="line">[deployment]</span><br><span class="line">localhost       ansible_connection=local become=true</span><br><span class="line"><span class="meta">#</span><span class="bash"> use localhost and sudo</span></span><br></pre></td></tr></table></figure>
+<p>另，To learn more about inventory files, 打开 <a href="http://docs.ansible.com/ansible/latest/intro_inventory.html" target="_blank" rel="noopener">Ansible documentation</a>.</p>
+<ol start="2">
+<li><p>检查库文件配置是否正确</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ansible -i multinode all -m ping</span><br></pre></td></tr></table></figure>
+<p>注意：<br>Ubuntu可能没有预先安装python。这将导致ping模块出错。<br>要使用ansible快速安装python，您可以运行</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ansible -i multinode all -m raw -a &quot;apt-get -y install python-dev&quot;</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<h3 id="Kolla-密码"><a href="#Kolla-密码" class="headerlink" title="Kolla 密码"></a>Kolla 密码</h3><p>部署过程中使用到的密码存储在/etc/kolla/passwords.yml文件中。<br>此文件中的所有密码都是空白的，必须手动填写或运行随机密码生成器：</p>
+<ul>
+<li><p>对于for deployment or evaluation，请运行命令</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla-genpwd</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>对于development，请运行</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cd kolla-ansible/tools</span><br><span class="line">./generate_passwords.py</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+<h3 id="Kolla-globals-yml"><a href="#Kolla-globals-yml" class="headerlink" title="Kolla globals.yml"></a>Kolla globals.yml</h3><p>globals.yml是Kolla-Ansible的主要配置文件。部署Kolla-Ansible需要一些选项，具体可打开globals.yml文件查看，下面会对：</p>
+<ul>
+<li>镜像：Image options</li>
+<li>网络：Networking</li>
+<li>启用其他服务：Enable additional services</li>
+</ul>
+<p>进行简介。</p>
+<ol>
+<li><p>Image options<br>必须指定用于部署使用的镜像，这里先使用DockerHub提供预先构建的镜像。<br>要了解有关的构建机制，参阅镜像构建文档<a href="https://docs.openstack.org/kolla/latest/admin/image-building.html" target="_blank" rel="noopener">Building Container Images</a>。<br>Kolla提供了几种容器中Linux发行版的选择：Centos、Ubuntu、Oraclelinux、Debian、RHEL。<br>对于新手的话，建议使用Centos或者Ubuntu 16.04.即：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla_base_distro: &quot;centos&quot;</span><br></pre></td></tr></table></figure>
+<p>下一步关于安装类型“type”需要配置，可选项有<br><strong>binary</strong>：using repositories like apt or yum<br><strong>source</strong>：using raw source archives, git repositories or local source directory<br>注意：这仅影响OpenStack服务。像Ceph这样的基础设施服务总是“二进制”的。<br>注意：且经证明，源代码构建比二进制代码更可靠。</p>
+ <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla_install_type: &quot;source&quot;</span><br></pre></td></tr></table></figure>
+<p> 要使用DockerHub镜像，必须覆盖修改镜像标签。镜像都标有发行版本名称。例如使用稳定的Rocky镜像，就设置为下面的。</p>
+ <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">openstack_release: &quot;rocky&quot;</span><br></pre></td></tr></table></figure>
+<p> 使用与kolla-ansible相同版本的镜像非常重要。这意味着如果pip用于安装kolla-ansible，这意味着它是最新的稳定版本，所以<strong>openstack_release</strong>应该设置为rocky。如果git与master分支一起使用，DockerHub也提供了master分支的每日构建（标记为<strong>master</strong>）：</p>
+ <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">openstack_release: &quot;master&quot;</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>Networking<br>Kolla-Ansible需要设置一些网络选项。我们需要设置OpenStack使用的网络接口.</p>
+<ul>
+<li><p>(1)设置的第一个接口是<strong>network_interface</strong>。这是多个管理类型网络的默认接口.</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">network_interface: &quot;eth0&quot;</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>(2)所需的第二个接口专用于Neutron外部（或公共）网络，可以是vlan或flat，取决于网络的创建方式。此接口应在没有IP地址的情况下处于活动,如果不是，实例将无法访问外部网络。</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">neutron_external_interface: &quot;eth1&quot;</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+<p>另，要了解更多有关网络配置，请参阅网络概览<a href="https://docs.openstack.org/kolla-ansible/latest/admin/production-architecture-guide.html#network-configuration" target="_blank" rel="noopener">Network overview</a></p>
+<ul>
+<li>(3)接下来，我们需要为管理流量提供浮动IP。此IP将由keepalived管理以提供高可用性，并应设置为 未连接到我们的管理网络中的地址 network_interface。<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla_internal_vip_address: &quot;10.1.0.250&quot;</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+</li>
+<li><p>Enable additional services<br>默认情况下，Kolla-Ansible提供了一个裸计算工具包，但它确实为大量附加服务提供支持。要启用它们，请设置 <strong>enable_*</strong>为“<strong>yes</strong>”。例如，要启用块存储服务：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">enable_cinder: &quot;yes&quot;</span><br></pre></td></tr></table></figure>
+<p>另，Kolla现在支持许多OpenStack服务，有 一个可用服务列表<a href="https://github.com/openstack/kolla-ansible/blob/master/README.rst#openstack-services" target="_blank" rel="noopener"> a list of available services</a>。有关服务配置的详细信息，请参阅服务参考指南<a href="https://docs.openstack.org/kolla-ansible/latest/reference/index.html" target="_blank" rel="noopener"> Services Reference Guide</a></p>
+</li>
+</ol>
+<h2 id="部署"><a href="#部署" class="headerlink" title="部署"></a>部署</h2><p>配置完成后，我们可以进入部署阶段。<br>首先，我们需要设置基本的主机级依赖项，例如docker。<br>Kolla-Ansible提供了一个将以正确版本安装所有必需服务的剧本。</p>
+<ul>
+<li>对于部署或评估，请运行：</li>
+</ul>
+<ol>
+<li>具有kolla部署依赖关系的引导服务器：<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla-ansible -i ./multinode bootstrap-servers</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<p>回车之后报错<br><img src="/img/20190822172739.png" alt="img"><br><a href="https://www.voidking.com/dev-ubuntu16-kolla-openstack-all-in-one/" target="_blank" rel="noopener">参考解决</a><br>（1）ansible –version，查看ansible版本为2.0.0.2，确实非常低。<br>（2）apt install ansible，提示已经是最新版本。<br>（3）更新apt库，然后重装ansible<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">ansible --version</span><br><span class="line">apt-get install software-properties-common</span><br><span class="line">apt-add-repository ppa:ansible/ansible</span><br><span class="line">apt-get update</span><br><span class="line">apt-get install ansible</span><br><span class="line">ansible --version</span><br><span class="line">apt install ansible</span><br></pre></td></tr></table></figure></p>
+<p>安装过程需要进行确认等操作，仔细看提示，重新编辑/etc/ansible/ansible.cfg，<br>再次执行初始化命令<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla-ansible -i ./multinode bootstrap-servers</span><br></pre></td></tr></table></figure></p>
+<p>问题解决。时间需要很久很久，请耐心等待。</p>
+<ol start="2">
+<li><p>对主机进行预部署检查：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla-ansible -i ./multinode prechecks</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>最后进入实际的OpenStack部署：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla-ansible -i ./multinode deploy</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<ul>
+<li>对于开发，运行：</li>
+</ul>
+<ol>
+<li><p>具有kolla部署依赖关系的引导服务器：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cd kolla-ansible/tools</span><br><span class="line">./kolla-ansible -i ../ansible/inventory/multinode bootstrap-servers</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>对主机进行预部署检查：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">./kolla-ansible -i ../ansible/inventory/multinode prechecks</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>最后进入实际的OpenStack部署：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">./kolla-ansible -i ../ansible/inventory/multinode deploy</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<p>另，当这个剧本完成时，OpenStack应该启动，运行并且功能齐全！如果执行期间发生错误，请参阅故障排除指南<a href="https://docs.openstack.org/kolla-ansible/latest/user/troubleshooting.html" target="_blank" rel="noopener">troubleshooting</a></p>
+<h2 id="使用-OpenStack"><a href="#使用-OpenStack" class="headerlink" title="使用 OpenStack"></a>使用 OpenStack</h2><ol>
+<li><p>安装基本的OpenStack CLI客户端：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install python-openstackclient python-glanceclient python-neutronclient</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>OpenStack需要一个openrc文件，其中设置了admin用户的凭据。要生成此文件：</p>
+</li>
+</ol>
+<ul>
+<li><p>对于部署或评估，请运行：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">kolla-ansible post-deploy</span><br><span class="line">. /etc/kolla/admin-openrc.sh</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>对于开发，运行：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">cd kolla-ansible/tools</span><br><span class="line">./kolla-ansible post-deploy</span><br><span class="line">. /etc/kolla/admin-openrc.sh</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+<ol start="3">
+<li>根据您安装Kolla-Ansible的方式，有一个脚本可以创建示例网络，图像等。</li>
+</ol>
+<ul>
+<li>对于部署或评估，</li>
+</ul>
+<p>请init-runonce在CentOS上运行脚本：<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">. /usr/share/kolla-ansible/init-runonce</span><br></pre></td></tr></table></figure></p>
+<p>init-runonce在Ubuntu上运行脚本：<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">. /usr/local/share/kolla-ansible/init-runonce</span><br></pre></td></tr></table></figure></p>
+<ul>
+<li>对于开发，运行：<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">. kolla-ansible/tools/init-runonce</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+<h1 id="Kolla的多节点部署"><a href="#Kolla的多节点部署" class="headerlink" title="Kolla的多节点部署"></a>Kolla的多节点部署</h1><p>参考链接<br><a href="https://docs.openstack.org/project-deploy-guide/kolla-ansible/rocky/multinode.html" target="_blank" rel="noopener">https://docs.openstack.org/project-deploy-guide/kolla-ansible/rocky/multinode.html</a></p>
+<h2 id="部署注册表"><a href="#部署注册表" class="headerlink" title="部署注册表"></a>部署注册表</h2><p>Docker注册表是一个本地托管的注册表，它取代了从Docker Hub获取图像的需要。Kolla可以在有或没有本地注册表的情况下运行，但是对于多节点部署，某些类型的注册表是强制性的。尽管存在用于注册表服务的HA功能，但只能部署一个注册表。<br>版本2.3之前的Docker注册表具有极差的性能，因为所有容器数据都是针对每个图像推送的，而不是利用Docker分层来优化推送操作。有关更多信息，请参阅pokey registry <a href="https://github.com/docker/docker/issues/14018" target="_blank" rel="noopener">pokey注册表</a></p>
+<ol>
+<li><p>编辑/etc/kolla/globals.yml并添加以下内容，其中192.168.1.100是计算机的IP地址，5000是注册表当前运行的端口</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker_registry: 192.168.1.100:5000</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>Kolla社区建议使用注册表2.3或更高版本。<br>另，如果要部署2.3或更高版本的注册表，请执行以下操作：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">cd kolla</span><br><span class="line">tools/start-registry</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<p>3.Docker注册表可以配置为拉出缓存，以代理Docker Hub中托管的官方Kolla映像。为了将本地注册表配置为拉入式缓存，在主机中将环境变量设置REGISTRY_PROXY_REMOTEURL为Docker Hub上存储库的URL。<br><figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">export REGISTRY_PROXY_REMOTEURL=https://registry-1.docker.io</span><br></pre></td></tr></table></figure></p>
+<h2 id="在所有节点配置Docker"><a href="#在所有节点配置Docker" class="headerlink" title="在所有节点配置Docker"></a>在所有节点配置Docker</h2><p>启动注册表后，有必要指示Docker将与不安全的注册表进行通信。例如，要启用不安全的注册表通信，请修改该/etc/docker/daemon.json文件以包含以下内容 192.168.1.100：当前运行注册表的计算机的IP地址：<br><figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  "insecure-registries" : ["192.168.1.100:5000"]</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>执行以下命令重启Docker：</p>
+<ul>
+<li><p>对于带有systemd的CentOS或Ubuntu：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl restart docker</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>对于使用upstart或sysvinit的Ubuntu：</p>
+<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">service docker restart</span><br></pre></td></tr></table></figure>
+</li>
+</ul>
+<h2 id="编辑库文件Inventory-File"><a href="#编辑库文件Inventory-File" class="headerlink" title="编辑库文件Inventory File"></a>编辑库文件Inventory File</h2><p>ansible库文件包含确定哪些服务将在哪些主机上登陆所需的所有信息。编辑Kolla-Ansible目录中的库存文件ansible/inventory/multinode。<br>如果Kolla-Ansible安装了pip，可以在/usr/share/kolla-ansible。</p>
+<p>将IP地址或主机名添加到组中，与该组关联的服务将登陆该主机。必须将IP地址或主机名添加到组控制，网络，计算，监视和存储中。<br>此外，定义附加的行为清单参数诸如ansible_ssh_user， ansible_become和ansible_private_key_file/ansible_ssh_pass控制与远程主机如何ansible相互作用。</p>
+<p>另，Ansible使用SSH连接部署主机和目标主机，应注意配置免密登录。更多的配置参阅<a href="http://docs.ansible.com/ansible/intro_inventory.html" target="_blank" rel="noopener">Ansible文档</a></p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> These initial groups are the only groups required to be modified. The</span></span><br><span class="line"><span class="meta">#</span><span class="bash"> additional groups are <span class="keyword">for</span> more control of the environment.</span></span><br><span class="line">[control]</span><br><span class="line"><span class="meta">#</span><span class="bash"> These hostname must be resolvable from your deployment host</span></span><br><span class="line">control01      ansible_ssh_user=&lt;ssh-username&gt; ansible_become=True ansible_private_key_file=&lt;path/to/private-key-file&gt;</span><br><span class="line">192.168.122.24 ansible_ssh_user=&lt;ssh-username&gt; ansible_become=True ansible_private_key_file=&lt;path/to/private-key-file&gt;</span><br></pre></td></tr></table></figure>
+<p>另外，根据具体的环境配置可能还会需要修改其他的库参数，参阅<a href="http://docs.ansible.com/ansible/intro_inventory.html" target="_blank" rel="noopener">Ansible文档</a></p>
+<p>对于更高级的角色，操作员可以编辑与每个组关联的服务。请记住，某些服务必须组合在一起，更改这些服务可能会破坏您的部署：</p>
+<figure class="highlight shell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">[kibana:children]</span><br><span class="line">control</span><br><span class="line"></span><br><span class="line">[elasticsearch:children]</span><br><span class="line">control</span><br><span class="line"></span><br><span class="line">[haproxy:children]</span><br><span class="line">network</span><br></pre></td></tr></table></figure>
+<h3 id="部署-Kolla"><a href="#部署-Kolla" class="headerlink" title="部署 Kolla"></a>部署 Kolla</h3><ul>
+<li>注意<br>如果在同一第2层网络中运行多个keepalived集群，请编辑该文件/etc/kolla/globals.yml并指定 keepalived_virtual_router_id。本keepalived_virtual_router_id应该是唯一的，属于范围0〜255。</li>
+<li>注意<br>如果将glance配置为file用作后端，则只会glance_api 启动一个容器。file默认情况下在未指定其他后端时启用/etc/kolla/globals.yml。</li>
+</ul>
+<ol>
+<li>首先，检查部署目标是否处于Kolla可能部署到的状态：<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla-ansible prechecks -i &lt;path/to/multinode/inventory/file&gt;</span><br></pre></td></tr></table></figure>
+</li>
+</ol>
+<ul>
+<li>注意<br>RabbitMQ不能与IP地址一起使用，因此api_interface主机名应该可以解析IP地址， 以确保所有RabbitMQ Cluster主机可以事先解析彼此的主机名。</li>
+</ul>
+<ol start="2">
+<li>运行部署：<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">kolla-ansible deploy -i &lt;path/to/multinode/inventory/file&gt;</span><br></pre></td></tr></table></figure></li>
+</ol>
+
+      
+    </div>
+
+    
+
+    
+    
+    
+
+    
+    <div>
+    
+      <div>
+    
+        <div
+        style="text-align:center;color: #ccc;font-size:14px;">---本文结束<i class="far fa-grin"></i>感谢您的阅读---
+        </div>
+    
+</div>
+
+    
+    </div>
+    
+    
+    
+      <div>
+        <div id="wechat_subscriber" style="display: block; padding: 10px 0; margin: 20px auto; width: 100%; text-align: center">
+    <img id="wechat_subscriber_qcode" src="/images/wechatqcode.png" alt="北岸冷若冰霜 wechat" style="width: 560px; height: 160px; max-width: 100%;"/>
+    <div>欢迎使用微信扫一扫上面的二维码，订阅我的公众号！</div>
+</div>
+
+      </div>
+    
+
+    
+      <div>
+        <div style="padding: 10px 0; margin: 20px auto; width: 90%; text-align: center;">
+  <div>坚持原创分享，点击下方打赏，您的支持将鼓励我继续创作！</div>
+  <button id="rewardButton" disable="enable" onclick="var qr = document.getElementById('QR'); if (qr.style.display === 'none') {qr.style.display='block';} else {qr.style.display='none'}">
+    <span>打赏</span>
+  </button>
+  <div id="QR" style="display: none;">
+
+    
+      <div id="wechat" style="display: inline-block">
+        <img id="wechat_qr" src="/images/rwdwechatpay.jpg" alt="北岸冷若冰霜 微信支付"/>
+        <p>微信支付</p>
+      </div>
+    
+
+    
+      <div id="alipay" style="display: inline-block">
+        <img id="alipay_qr" src="/images/rwdalipay.jpg" alt="北岸冷若冰霜 支付宝"/>
+        <p>支付宝</p>
+      </div>
+    
+
+    
+      <div id="bitcoin" style="display: inline-block">
+        <img id="bitcoin_qr" src="/images/rwdbitcoin.jpg" alt="北岸冷若冰霜 比特币"/>
+        <p>比特币</p>
+      </div>
+    
+
+  </div>
+</div>
+
+      </div>
+    
+
+    
+      <div>
+        <ul class="post-copyright">
+  <li class="post-copyright-author">
+    <strong>本文作者： </strong>北岸冷若冰霜</li>
+  <li class="post-copyright-link">
+    <strong>本文链接：</strong>
+    <a target="_blank" rel="noopener" href="https://zerosun.top/2019/08/21/openstack-deploying-by-Kolla-Ansible/" title="Kolla-Ansible 部署OpenStack">https://zerosun.top/2019/08/21/openstack-deploying-by-Kolla-Ansible/</a>
+  </li>
+  <li class="post-copyright-license">
+    <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="external nofollow" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明出处！</li>
+</ul>
+
+      </div>
+    
+
+    <footer class="post-footer">
+      
+        <div class="post-tags">
+          
+            <a href="/tags/Ansible/" rel="tag"><i class="fa fa-tag"></i> Ansible</a>
+          
+            <a href="/tags/OpenStack/" rel="tag"><i class="fa fa-tag"></i> OpenStack</a>
+          
+            <a href="/tags/tools/" rel="tag"><i class="fa fa-tag"></i> tools</a>
+          
+            <a href="/tags/Kolla/" rel="tag"><i class="fa fa-tag"></i> Kolla</a>
+          
+        </div>
+      
+
+      
+      
+        <div class="post-widgets">
+        
+
+        
+
+        
+          
+          <div class="social_share">
+            
+            
+               <div id="needsharebutton-postbottom">
+                 <span class="btn">
+                    <i class="fa fa-share-alt" aria-hidden="true"></i>
+                 </span>
+               </div>
+            
+          </div>
+        
+        </div>
+      
+      
+
+      
+        <div class="post-nav">
+          <div class="post-nav-next post-nav-item">
+            
+              <a href="/2019/08/12/openstack-deploying-by-OSA/" rel="next" title="OpenStack Ansible部署OpenStack">
+                <i class="fa fa-chevron-left"></i> OpenStack Ansible部署OpenStack
+              </a>
+            
+          </div>
+
+          <span class="post-nav-divider"></span>
+
+          <div class="post-nav-prev post-nav-item">
+            
+              <a href="/2020/04/18/localyum4deployopenstack/" rel="prev" title="OpenStack离线安装之yum源制作">
+                OpenStack离线安装之yum源制作 <i class="fa fa-chevron-right"></i>
+              </a>
+            
+          </div>
+        </div>
+      
+
+      
+      
+    </footer>
+  </div>
+  
+  
+  
+  </article>
+
+
+  </div>
+
+
+          </div>
+          
+
+  
+
+
+
+        </div>
+        
+          
+  
+  <div class="sidebar-toggle">
+    <div class="sidebar-toggle-line-wrap">
+      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
+      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
+    </div>
+  </div>
+
+  <aside id="sidebar" class="sidebar">
+    
+      <div id="sidebar-dimmer"></div>
+    
+    <div class="sidebar-inner">
+
+      
+
+      
+        <ul class="sidebar-nav motion-element">
+          <li class="sidebar-nav-toc sidebar-nav-active" data-target="post-toc-wrap">
+            文章目录
+          </li>
+          <li class="sidebar-nav-overview" data-target="site-overview-wrap">
+            站点概览
+          </li>
+        </ul>
+      
+
+      <section class="site-overview-wrap sidebar-panel">
+        <div class="site-overview">
+          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+            
+              <img class="site-author-image" itemprop="image"
+                src="/images/avatar.gif"
+                alt="北岸冷若冰霜" />
+            
+              <p class="site-author-name" itemprop="name">北岸冷若冰霜</p>
+              <p class="site-description motion-element" itemprop="description">和孤独签订体面的协议</p>
+          </div>
+
+          
+            <nav class="site-state motion-element">
+              
+                <div class="site-state-item site-state-posts">
+                
+                  <a href="/archives/">
+                
+                    <span class="site-state-item-count">34</span>
+                    <span class="site-state-item-name">日志</span>
+                  </a>
+                </div>
+              
+
+              
+                
+                
+                <div class="site-state-item site-state-categories">
+                  <a href="/categories/index.html">
+                    
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                    <span class="site-state-item-count">6</span>
+                    <span class="site-state-item-name">分类</span>
+                  </a>
+                </div>
+              
+
+              
+                
+                
+                <div class="site-state-item site-state-tags">
+                  <a href="/tags/index.html">
+                    
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                      
+                    
+                    <span class="site-state-item-count">21</span>
+                    <span class="site-state-item-name">标签</span>
+                  </a>
+                </div>
+              
+            </nav>
+          
+
+          
+            <div class="feed-link motion-element">
+              <a href="/atom.xml" rel="alternate">
+                <i class="fa fa-rss"></i>
+                RSS
+              </a>
+            </div>
+          
+
+          
+            <div class="links-of-author motion-element">
+              
+                <span class="links-of-author-item" >
+                  <a href="https://cybermap.kaspersky.com" target="_blank" title="Cybermap"><i class="fa fa-fw fa-globe"></i>Cybermap</a>
+                  
+                </span>
+              
+                <span class="links-of-author-item" >
+                  <a href="https://www.zoomeye.org/statistics" target="_blank" title="Zoomeye"><i class="fa fa-fw fa-signal"></i>Zoomeye</a>
+                  
+                </span>
+              
+            </div>
+          
+
+          
+          
+
+          
+          
+
+          
+            
+          
+          <div id="music163player">
+	<iframe frameborder="no" border="0" marginwidth="0" marginheight="0" 
+		width=330 height=86 
+		src="//music.163.com/outchain/player?type=2&id=28828074&auto=0&height=66">
+	</iframe>
+</div>
+
+<div id="days"></div>
+<script>
+function show_date_time()
+{
+	window.setTimeout("show_date_time()", 1000);
+	BirthDay=new Date("06/22/2018 1:04:00");
+	today=new Date();
+	timeold=(today.getTime()-BirthDay.getTime());
+	sectimeold=timeold/1000
+	secondsold=Math.floor(sectimeold);
+	msPerDay=24*60*60*1000
+	e_daysold=timeold/msPerDay
+	daysold=Math.floor(e_daysold);
+	e_hrsold=(e_daysold-daysold)*24;
+	hrsold=setzero(Math.floor(e_hrsold));
+	e_minsold=(e_hrsold-hrsold)*60;
+	minsold=setzero(Math.floor((e_hrsold-hrsold)*60));
+	seconds=setzero(Math.floor((e_minsold-minsold)*60));
+	document.getElementById('days').innerHTML="已运行"+daysold+"天"+hrsold+"小时"+minsold+"分"+seconds+"秒";
+}
+
+function setzero(i)
+{
+	if (i<10)
+	{
+		i="0" + i
+	};
+	return i;
+}
+show_date_time();
+</script>
+        </div>
+      </section>
+
+      
+      <!--noindex-->
+        <section class="post-toc-wrap motion-element sidebar-panel sidebar-panel-active">
+          <div class="post-toc">
+
+            
+              
+            
+
+            
+              <div class="post-toc-content"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#快速开始"><span class="nav-number">1.</span> <span class="nav-text">快速开始</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#主机环境"><span class="nav-number">1.1.</span> <span class="nav-text">主机环境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#安装依赖项"><span class="nav-number">1.2.</span> <span class="nav-text">安装依赖项</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#安装Kolla-ansible"><span class="nav-number">1.3.</span> <span class="nav-text">安装Kolla-ansible</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#安装Kolla-ansible-for-deployment-or-evaluation"><span class="nav-number">1.3.1.</span> <span class="nav-text">安装Kolla-ansible for deployment or evaluation</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#安装-Kolla-for-development"><span class="nav-number">1.3.2.</span> <span class="nav-text">安装 Kolla for development</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#准备初始配置"><span class="nav-number">1.4.</span> <span class="nav-text">准备初始配置</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#库文件"><span class="nav-number">1.4.1.</span> <span class="nav-text">库文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Kolla-密码"><span class="nav-number">1.4.2.</span> <span class="nav-text">Kolla 密码</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Kolla-globals-yml"><span class="nav-number">1.4.3.</span> <span class="nav-text">Kolla globals.yml</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#部署"><span class="nav-number">1.5.</span> <span class="nav-text">部署</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#使用-OpenStack"><span class="nav-number">1.6.</span> <span class="nav-text">使用 OpenStack</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#Kolla的多节点部署"><span class="nav-number">2.</span> <span class="nav-text">Kolla的多节点部署</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#部署注册表"><span class="nav-number">2.1.</span> <span class="nav-text">部署注册表</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#在所有节点配置Docker"><span class="nav-number">2.2.</span> <span class="nav-text">在所有节点配置Docker</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#编辑库文件Inventory-File"><span class="nav-number">2.3.</span> <span class="nav-text">编辑库文件Inventory File</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#部署-Kolla"><span class="nav-number">2.3.1.</span> <span class="nav-text">部署 Kolla</span></a></li></ol></li></ol></li></ol></div>
+            
+
+          </div>
+        </section>
+      <!--/noindex-->
+      
+
+      
+        <div class="back-to-top">
+          <i class="fa fa-arrow-up"></i>
+          
+            <span id="scrollpercent"><span>0</span>%</span>
+          
+        </div>
+      
+
+    </div>
+  </aside>
+
+
+        
+      </div>
+    </main>
+
+    <footer id="footer" class="footer">
+      <div class="footer-inner">
+        <div class="copyright">&copy; 2018 – <span itemprop="copyrightYear">2020</span>
+  <span class="with-love" id="animate">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">北岸冷若冰霜</span>
+
+  
+
+  
+</div>
+
+
+
+<!--
+
+
+
+
+
+  <div class="theme-info">主题 – <a class="theme-link" target="_blank" href="https://theme-next.org">NexT.Mist</a> v6.4.0</div>
+
+
+-->
+
+
+
+        
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+  
+    <span class="site-uv" title="总访客量">
+      <i class="fa fa-user"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_uv"></span>
+    </span>
+  
+
+  
+    <span class="site-pv" title="总访问量">
+      <i class="fa fa-eye"></i>
+      <span class="busuanzi-value" id="busuanzi_value_site_pv"></span>
+    </span>
+  
+</div>
+
+
+
+
+
+
+
+
+
+        
+      </div>
+    </footer>
+
+    
+    
+    
+	
+    
+
+    
+
+  </div>
+
+  
+
+<script type="text/javascript">
+  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
+    window.Promise = null;
+  }
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+  
+  
+    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
+  
+
+  
+  
+    <script type="text/javascript" src="/lib/reading_progress/reading_progress.js"></script>
+  
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/utils.js?v=6.4.0"></script>
+
+  <script type="text/javascript" src="/js/src/motion.js?v=6.4.0"></script>
+
+
+
+  
+  
+
+  
+  <script type="text/javascript" src="/js/src/scrollspy.js?v=6.4.0"></script>
+<script type="text/javascript" src="/js/src/post-details.js?v=6.4.0"></script>
+
+
+
+  
+
+
+  <script type="text/javascript" src="/js/src/bootstrap.js?v=6.4.0"></script>
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+
+
+
+  
+
+  <script type="text/javascript">
+    // Popup Window;
+    var isfetched = false;
+    var isXml = true;
+    // Search DB path;
+    var search_path = "search.xml";
+    if (search_path.length === 0) {
+      search_path = "search.xml";
+    } else if (/json$/i.test(search_path)) {
+      isXml = false;
+    }
+    var path = "/" + search_path;
+    // monitor main search box;
+
+    var onPopupClose = function (e) {
+      $('.popup').hide();
+      $('#local-search-input').val('');
+      $('.search-result-list').remove();
+      $('#no-result').remove();
+      $(".local-search-pop-overlay").remove();
+      $('body').css('overflow', '');
+    }
+
+    function proceedsearch() {
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
+        .css('overflow', 'hidden');
+      $('.search-popup-overlay').click(onPopupClose);
+      $('.popup').toggle();
+      var $localSearchInput = $('#local-search-input');
+      $localSearchInput.attr("autocapitalize", "none");
+      $localSearchInput.attr("autocorrect", "off");
+      $localSearchInput.focus();
+    }
+
+    // search function;
+    var searchFunc = function(path, search_id, content_id) {
+      'use strict';
+
+      // start loading animation
+      $("body")
+        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
+          '<div id="search-loading-icon">' +
+          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
+          '</div>' +
+          '</div>')
+        .css('overflow', 'hidden');
+      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
+
+      
+
+      $.ajax({
+        url: path,
+        dataType: isXml ? "xml" : "json",
+        async: true,
+        success: function(res) {
+          // get the contents from search data
+          isfetched = true;
+          $('.popup').detach().appendTo('.header-inner');
+          var datas = isXml ? $("entry", res).map(function() {
+            return {
+              title: $("title", this).text(),
+              content: $("content",this).text(),
+              url: $("url" , this).text()
+            };
+          }).get() : res;
+          var input = document.getElementById(search_id);
+          var resultContent = document.getElementById(content_id);
+          var inputEventFunction = function() {
+            var searchText = input.value.trim().toLowerCase();
+            var keywords = searchText.split(/[\s\-]+/);
+            if (keywords.length > 1) {
+              keywords.push(searchText);
+            }
+            var resultItems = [];
+            if (searchText.length > 0) {
+              // perform local searching
+              datas.forEach(function(data) {
+                var isMatch = false;
+                var hitCount = 0;
+                var searchTextCount = 0;
+                var title = data.title.trim();
+                var titleInLowerCase = title.toLowerCase();
+                var content = data.content.trim().replace(/<[^>]+>/g,"");
+                
+                var contentInLowerCase = content.toLowerCase();
+                var articleUrl = decodeURIComponent(data.url);
+                var indexOfTitle = [];
+                var indexOfContent = [];
+                // only match articles with not empty titles
+                if(title != '') {
+                  keywords.forEach(function(keyword) {
+                    function getIndexByWord(word, text, caseSensitive) {
+                      var wordLen = word.length;
+                      if (wordLen === 0) {
+                        return [];
+                      }
+                      var startPosition = 0, position = [], index = [];
+                      if (!caseSensitive) {
+                        text = text.toLowerCase();
+                        word = word.toLowerCase();
+                      }
+                      while ((position = text.indexOf(word, startPosition)) > -1) {
+                        index.push({position: position, word: word});
+                        startPosition = position + wordLen;
+                      }
+                      return index;
+                    }
+
+                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
+                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
+                  });
+                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
+                    isMatch = true;
+                    hitCount = indexOfTitle.length + indexOfContent.length;
+                  }
+                }
+
+                // show search results
+
+                if (isMatch) {
+                  // sort index by position of keyword
+
+                  [indexOfTitle, indexOfContent].forEach(function (index) {
+                    index.sort(function (itemLeft, itemRight) {
+                      if (itemRight.position !== itemLeft.position) {
+                        return itemRight.position - itemLeft.position;
+                      } else {
+                        return itemLeft.word.length - itemRight.word.length;
+                      }
+                    });
+                  });
+
+                  // merge hits into slices
+
+                  function mergeIntoSlice(text, start, end, index) {
+                    var item = index[index.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    var hits = [];
+                    var searchTextCountInSlice = 0;
+                    while (position + word.length <= end && index.length != 0) {
+                      if (word === searchText) {
+                        searchTextCountInSlice++;
+                      }
+                      hits.push({position: position, length: word.length});
+                      var wordEnd = position + word.length;
+
+                      // move to next position of hit
+
+                      index.pop();
+                      while (index.length != 0) {
+                        item = index[index.length - 1];
+                        position = item.position;
+                        word = item.word;
+                        if (wordEnd > position) {
+                          index.pop();
+                        } else {
+                          break;
+                        }
+                      }
+                    }
+                    searchTextCount += searchTextCountInSlice;
+                    return {
+                      hits: hits,
+                      start: start,
+                      end: end,
+                      searchTextCount: searchTextCountInSlice
+                    };
+                  }
+
+                  var slicesOfTitle = [];
+                  if (indexOfTitle.length != 0) {
+                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
+                  }
+
+                  var slicesOfContent = [];
+                  while (indexOfContent.length != 0) {
+                    var item = indexOfContent[indexOfContent.length - 1];
+                    var position = item.position;
+                    var word = item.word;
+                    // cut out 100 characters
+                    var start = position - 20;
+                    var end = position + 80;
+                    if(start < 0){
+                      start = 0;
+                    }
+                    if (end < position + word.length) {
+                      end = position + word.length;
+                    }
+                    if(end > content.length){
+                      end = content.length;
+                    }
+                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
+                  }
+
+                  // sort slices in content by search text's count and hits' count
+
+                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
+                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
+                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
+                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
+                      return sliceRight.hits.length - sliceLeft.hits.length;
+                    } else {
+                      return sliceLeft.start - sliceRight.start;
+                    }
+                  });
+
+                  // select top N slices in content
+
+                  var upperBound = parseInt('1');
+                  if (upperBound >= 0) {
+                    slicesOfContent = slicesOfContent.slice(0, upperBound);
+                  }
+
+                  // highlight title and content
+
+                  function highlightKeyword(text, slice) {
+                    var result = '';
+                    var prevEnd = slice.start;
+                    slice.hits.forEach(function (hit) {
+                      result += text.substring(prevEnd, hit.position);
+                      var end = hit.position + hit.length;
+                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
+                      prevEnd = end;
+                    });
+                    result += text.substring(prevEnd, slice.end);
+                    return result;
+                  }
+
+                  var resultItem = '';
+
+                  if (slicesOfTitle.length != 0) {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
+                  } else {
+                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
+                  }
+
+                  slicesOfContent.forEach(function (slice) {
+                    resultItem += "<a href='" + articleUrl + "'>" +
+                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
+                      "...</p>" + "</a>";
+                  });
+
+                  resultItem += "</li>";
+                  resultItems.push({
+                    item: resultItem,
+                    searchTextCount: searchTextCount,
+                    hitCount: hitCount,
+                    id: resultItems.length
+                  });
+                }
+              })
+            };
+            if (keywords.length === 1 && keywords[0] === "") {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
+            } else if (resultItems.length === 0) {
+              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
+            } else {
+              resultItems.sort(function (resultLeft, resultRight) {
+                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
+                  return resultRight.searchTextCount - resultLeft.searchTextCount;
+                } else if (resultLeft.hitCount !== resultRight.hitCount) {
+                  return resultRight.hitCount - resultLeft.hitCount;
+                } else {
+                  return resultRight.id - resultLeft.id;
+                }
+              });
+              var searchResultList = '<ul class=\"search-result-list\">';
+              resultItems.forEach(function (result) {
+                searchResultList += result.item;
+              })
+              searchResultList += "</ul>";
+              resultContent.innerHTML = searchResultList;
+            }
+          }
+
+          if ('auto' === 'auto') {
+            input.addEventListener('input', inputEventFunction);
+          } else {
+            $('.search-icon').click(inputEventFunction);
+            input.addEventListener('keypress', function (event) {
+              if (event.keyCode === 13) {
+                inputEventFunction();
+              }
+            });
+          }
+
+          // remove loading animation
+          $(".local-search-pop-overlay").remove();
+          $('body').css('overflow', '');
+
+          proceedsearch();
+        }
+      });
+    }
+
+    // handle and trigger popup window;
+    $('.popup-trigger').click(function(e) {
+      e.stopPropagation();
+      if (isfetched === false) {
+        searchFunc(path, 'local-search-input', 'local-search-result');
+      } else {
+        proceedsearch();
+      };
+    });
+
+    $('.popup-btn-close').click(onPopupClose);
+    $('.popup').click(function(e){
+      e.stopPropagation();
+    });
+    $(document).on('keyup', function (event) {
+      var shouldDismissSearchPopup = event.which === 27 &&
+        $('.search-popup').is(':visible');
+      if (shouldDismissSearchPopup) {
+        onPopupClose();
+      }
+    });
+  </script>
+
+
+
+
+
+  
+
+  
+
+  
+<script>
+(function(){
+    var bp = document.createElement('script');
+    var curProtocol = window.location.protocol.split(':')[0];
+    if (curProtocol === 'https') {
+        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+    }
+    else {
+        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+    }
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(bp, s);
+})();
+</script>
+
+
+  
+
+  
+  
+  
+  <script src="/lib/needsharebutton/needsharebutton.js"></script>
+
+  <script>
+    
+      pbOptions = {};
+      
+          pbOptions.iconStyle = "box";
+      
+          pbOptions.boxForm = "horizontal";
+      
+          pbOptions.position = "bottomCenter";
+      
+          pbOptions.networks = "Weibo,Wechat,Douban,QQZone,Twitter,Facebook,Evernote";
+      
+      new needShareButton('#needsharebutton-postbottom', pbOptions);
+    
+    
+  </script>
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+  
+  <script src="/lib/bookmark/bookmark.min.js?v=1.0"></script>
+  <script type="text/javascript">
+  
+    bookmark.scrollToMark('auto', "#更多");
+  
+  </script>
+
+
+  
+  <style>
+    .copy-btn {
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 20px;
+      color: #333;
+      white-space: nowrap;
+      vertical-align: middle;
+      cursor: pointer;
+      background-color: #eee;
+      background-image: linear-gradient(#fcfcfc, #eee);
+      border: 1px solid #d5d5d5;
+      border-radius: 3px;
+      user-select: none;
+      outline: 0;
+    }
+
+    .highlight-wrap .copy-btn {
+      transition: opacity .3s ease-in-out;
+      opacity: 0;
+      padding: 2px 6px;
+      position: absolute;
+      right: 4px;
+      top: 8px;
+    }
+
+    .highlight-wrap:hover .copy-btn,
+    .highlight-wrap .copy-btn:focus {
+      opacity: 1
+    }
+
+    .highlight-wrap {
+      position: relative;
+    }
+  </style>
+  <script>
+    $('.highlight').each(function (i, e) {
+      var $wrap = $('<div>').addClass('highlight-wrap')
+      $(e).after($wrap)
+      $wrap.append($('<button>').addClass('copy-btn').append('复制').on('click', function (e) {
+        var code = $(this).parent().find('.code').find('.line').map(function (i, e) {
+          return $(e).text()
+        }).toArray().join('\n')
+        var ta = document.createElement('textarea')
+        document.body.appendChild(ta)
+        ta.style.position = 'absolute'
+        ta.style.top = '0px'
+        ta.style.left = '0px'
+        ta.value = code
+        ta.select()
+        ta.focus()
+        var result = document.execCommand('copy')
+        document.body.removeChild(ta)
+        
+        $(this).blur()
+      })).on('mouseleave', function (e) {
+        var $b = $(this).find('.copy-btn')
+        setTimeout(function () {
+          $b.text('复制')
+        }, 300)
+      }).append(e)
+    })
+  </script>
+
+
+
+<!-- hexo百度站点自动推送 ---------------------------------------->
+<script>
+(function(){
+    var bp = document.createElement('script');
+    var curProtocol = window.location.protocol.split(':')[0];
+    if (curProtocol === 'https') {
+        bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';        
+    }
+    else {
+        bp.src = 'http://push.zhanzhang.baidu.com/push.js';
+    }
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(bp, s);
+})();
+</script>
+<!-- ---------------------------------------------------------- -->
+
+<!-- 页面点击小红心 -->
+<script type="text/javascript" src="/js/src/clicklove.js"></script>
+
+</body>
+</html>
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="http://example.com/1970/01/01/2019/08/21/openstack-deploying-by-Kolla-Ansible/index/" data-id="cuidnKVZujvMxPE8TyYbkFfAd" data-title="" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+    </footer>
+  </div>
+  
+    
+<nav id="article-nav">
+  
+    <a href="/1970/01/01/2019/06/22/windows-terminal-configure/index/" id="article-nav-newer" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Newer</strong>
+      <div class="article-nav-title">
+        
+          (no title)
+        
+      </div>
+    </a>
+  
+  
+    <a href="/1970/01/01/2019/07/18/BlockChain-Basis-Byzantinefailures/index/" id="article-nav-older" class="article-nav-link-wrap">
+      <strong class="article-nav-caption">Older</strong>
+      <div class="article-nav-title"></div>
+    </a>
+  
+</nav>
+
+  
+</article>
+
+
+</section>
+        
+          <aside id="sidebar">
+  
+    
+
+  
+    
+
+  
+    
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Archives</h3>
+    <div class="widget">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/1970/01/">January 1970</a></li></ul>
+    </div>
+  </div>
+
+
+  
+    
+  <div class="widget-wrap">
+    <h3 class="widget-title">Recent Posts</h3>
+    <div class="widget">
+      <ul>
+        
+          <li>
+            <a href="/1970/01/01/hello-world/">Hello World</a>
+          </li>
+        
+          <li>
+            <a href="/1970/01/01/2016/11/10/book2016-TheUnlikelyPilgrimage-of-HaroldFry-by-RachelJoyce-end/index/">(no title)</a>
+          </li>
+        
+          <li>
+            <a href="/1970/01/01/2016/11/13/book2016-TheLoveSong-of-MissQueenie-by-RachelJoyce-end/index/">(no title)</a>
+          </li>
+        
+          <li>
+            <a href="/1970/01/01/2016/12/11/book2016-BorderTown-by-ShenCongwen-end/index/">(no title)</a>
+          </li>
+        
+          <li>
+            <a href="/1970/01/01/2016/11/25/book2016-BorderTown-by-ShenCongwen-begain/index/">(no title)</a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+
+  
+</aside>
+        
+      </div>
+      <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      
+      &copy; 2026 John Doe<br>
+      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer>
+
+    </div>
+    <nav id="mobile-nav">
+  
+    <a href="/" class="mobile-nav-link">Home</a>
+  
+    <a href="/archives" class="mobile-nav-link">Archives</a>
+  
+</nav>
+    
+
+
+<script src="/js/jquery-3.6.4.min.js"></script>
+
+
+
+  
+<script src="/fancybox/jquery.fancybox.min.js"></script>
+
+
+
+
+<script src="/js/script.js"></script>
+
+
+
+
+
+  </div>
+</body>
+</html>
